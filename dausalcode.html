@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dausal Code: Structural Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Custom Font Import - Inter for clean UI */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #e2e8f0; /* Slate 200 */
+        }
+
+        /* Neon Glow Utilities */
+        .neon-text-pink {
+            text-shadow: 0 0 10px #ec4899, 0 0 20px #ec4899;
+        }
+        .neon-text-blue {
+            text-shadow: 0 0 10px #3b82f6, 0 0 20px #3b82f6;
+        }
+        .neon-border-pink {
+            box-shadow: 0 0 10px #ec4899;
+        }
+        
+        /* Chart Container Strict Sizing */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Axis Animation Classes */
+        .axis-node {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .leak-particle {
+            animation: floatAway 2s infinite linear;
+        }
+        @keyframes floatAway {
+            0% { opacity: 1; transform: translateX(0); }
+            100% { opacity: 0; transform: translateX(50px); }
+        }
+    </style>
+    <!-- Chosen Palette: Neon-Tantric (Deep Slate Background, Neon Pink, Electric Blue, Gold) -->
+    <!-- Application Structure Plan: A Dashboard metaphor. The user acts as the 'Systems Administrator' of their own consciousness. 
+         Top: Master 'Coherence' Control. 
+         Middle: Dynamic Visualizations of the Pralaya vs. Pleroma states. 
+         Bottom: The textual 'Manual' (Myths/Definitions). 
+         This structure frames the spiritual path as 'Occult Physics' and 'Engineering' rather than just philosophy. -->
+    <!-- Visualization & Content Choices: 
+         1. Energy Torus (Doughnut): Shows Kshaya (Leak) vs. Akshaya (Retention). Justification: Visualizes the 'Psychic Vampirism' concept instantly.
+         2. Indrajaal Map (Scatter): Shows Node Synchronization. Justification: Visualizes the 'Great Bifurcation' and the 'Node Theory'. 
+         3. The Building (HTML/CSS): Visualizes the Head/Heart/Root stack. Justification: Concrete mapping of the internal Trikaya. 
+         Confirmation: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar / Status Bar -->
+    <header class="bg-slate-950 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-3 h-3 bg-pink-500 rounded-full animate-pulse"></div>
+                <h1 class="text-xl font-bold tracking-wider text-white">DAUSAL<span class="text-pink-500">CODE</span> <span class="text-xs font-normal text-slate-400 uppercase ml-2 border border-slate-700 px-2 py-1 rounded">System Interface v1.0</span></h1>
+            </div>
+            <div class="text-xs text-right hidden sm:block">
+                <div class="text-slate-400">Current Era</div>
+                <div class="font-mono text-red-400 font-bold">PRALAYA / KALI YUGA</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow container mx-auto px-4 py-8 space-y-12">
+
+        <!-- INTRO SECTION -->
+        <section class="max-w-4xl mx-auto text-center space-y-4">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500">
+                The Occult Physics of the Meru Axis
+            </h2>
+            <p class="text-slate-400 text-lg leading-relaxed max-w-2xl mx-auto">
+                Welcome to the structural diagnostic tool for the modern soul. We are living in a state of 
+                <span class="text-red-400 font-bold">Kshaya</span> (Entropy)—a systemic leak of vitality caused by the "Rupture of Meru."
+                Use this interface to understand the mechanics of the leak and simulate the stabilization of the 
+                <span class="text-pink-400 font-bold">Akshaya Nucleus</span> (The Immovable Center).
+            </p>
+        </section>
+
+        <!-- MASTER CONTROL: COHERENCE SLIDER -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-yellow-500 to-green-500"></div>
+            
+            <div class="max-w-3xl mx-auto text-center space-y-6">
+                <h3 class="text-xl font-semibold text-white">System Coherence Regulator</h3>
+                <p class="text-sm text-slate-400">Adjust the slider to observe the transition from a "Sleepwalking Jiva" (Low Coherence) to an "Acala Node" (High Coherence).</p>
+                
+                <div class="relative pt-8 pb-4">
+                    <input type="range" min="0" max="100" value="10" class="w-full h-3 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-pink-500 transition-all duration-300" id="coherenceSlider">
+                    <div class="flex justify-between text-xs font-mono mt-2 text-slate-500 uppercase">
+                        <span>Terminal Entropy (Kshaya)</span>
+                        <span>The Great Bifurcation</span>
+                        <span>Akshaya Nucleus (Acala)</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-slate-950 p-4 rounded-lg border border-slate-800">
+                        <div class="text-xs text-slate-500 uppercase">Current State</div>
+                        <div id="stateLabel" class="text-lg font-bold text-red-500">Sleepwalking Jiva</div>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-lg border border-slate-800">
+                        <div class="text-xs text-slate-500 uppercase">Vajra Status</div>
+                        <div id="vajraStatus" class="text-lg font-bold text-slate-400">Ruptured</div>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-lg border border-slate-800">
+                        <div class="text-xs text-slate-500 uppercase">Karmic Load</div>
+                        <div id="karmicLoad" class="text-lg font-bold text-red-400">Critical</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            <!-- MODULE 1: THE ENERGY TORUS (Chart.js) -->
+            <section class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="w-2 h-2 bg-pink-500 rounded-full"></span>
+                        Energy Allocation Monitor
+                    </h3>
+                    <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">Kshaya Analysis</span>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="energyChart"></canvas>
+                </div>
+
+                <div class="mt-6 space-y-3 text-sm text-slate-300 bg-slate-950 p-4 rounded-lg border border-slate-800">
+                    <p id="energyText">
+                        <strong class="text-red-400">Kshaya Alert:</strong> Your "Red Drop" (Vitality) is being drained laterally by "Psychic Vampirism" (Social Media, Usury, Drama). The Torus is broken; the sands are falling through the neck without generating heat.
+                    </p>
+                </div>
+            </section>
+
+            <!-- MODULE 2: THE MERU AXIS VISUALIZER (HTML/CSS) -->
+            <section class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex flex-col">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                        The Meru Axis Architecture
+                    </h3>
+                    <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">Structural Audit</span>
+                </div>
+
+                <!-- The Building Visualization -->
+                <div class="flex-grow flex items-center justify-center py-4">
+                    <div class="relative w-64 h-80 flex flex-col justify-between items-center">
+                        
+                        <!-- The Vertical Axis Line -->
+                        <div id="axisLine" class="absolute h-full w-1 bg-slate-700 transition-all duration-700 z-0"></div>
+
+                        <!-- Top Floor: Head -->
+                        <div id="topFloor" class="axis-node relative z-10 w-48 p-3 bg-slate-800 border border-slate-600 rounded-lg text-center transition-all duration-500">
+                            <div class="text-xs font-bold text-blue-300 uppercase mb-1">Top Floor (Head)</div>
+                            <div class="text-white font-mono text-sm">Sterile Sky</div>
+                            <div class="drop-indicator w-3 h-3 bg-white rounded-full mx-auto mt-2 shadow-[0_0_10px_white]"></div>
+                        </div>
+
+                        <!-- Middle Floor: Heart -->
+                        <div id="middleFloor" class="axis-node relative z-10 w-48 p-3 bg-slate-800 border border-slate-600 rounded-lg text-center transition-all duration-500">
+                            <div class="text-xs font-bold text-pink-300 uppercase mb-1">Middle (Heart)</div>
+                            <div class="text-white font-mono text-sm">Broken Bridge</div>
+                            <div id="heartCore" class="w-4 h-4 bg-slate-900 border border-slate-500 rounded-full mx-auto mt-2 transition-all duration-500"></div>
+                        </div>
+
+                        <!-- Basement: Root -->
+                        <div id="basement" class="axis-node relative z-10 w-48 p-3 bg-slate-800 border border-slate-600 rounded-lg text-center transition-all duration-500">
+                            <div class="text-xs font-bold text-red-400 uppercase mb-1">Basement (Root)</div>
+                            <div class="text-white font-mono text-sm">Hungry Earth</div>
+                            <div class="drop-indicator w-3 h-3 bg-red-600 rounded-full mx-auto mt-2 shadow-[0_0_10px_red]"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <p id="axisText" class="text-xs text-slate-400 italic">
+                        The vertical connection is severed. The Logos cannot reach the Root.
+                    </p>
+                </div>
+            </section>
+
+            <!-- MODULE 3: THE INDRAJAAL NETWORK (Chart.js Scatter) -->
+            <section class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg lg:col-span-2">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="w-2 h-2 bg-yellow-400 rounded-full"></span>
+                        Indrajaal Network Status
+                    </h3>
+                    <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">Node Synchronization</span>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6">
+                    <div class="w-full md:w-2/3 chart-container">
+                        <canvas id="networkChart"></canvas>
+                    </div>
+                    <div class="w-full md:w-1/3 space-y-4">
+                        <div class="bg-slate-950 p-4 rounded-lg border border-slate-800">
+                            <h4 class="text-white font-bold mb-2">The Great Bifurcation</h4>
+                            <p id="networkText" class="text-sm text-slate-400">
+                                Current network topology shows extreme fragmentation. Nodes are isolated (Psychic Vampirism mode). No coherent signal is detected.
+                            </p>
+                        </div>
+                        <div class="bg-slate-950 p-4 rounded-lg border border-slate-800">
+                            <div class="text-xs text-slate-500 uppercase mb-1">Active Acala Nodes</div>
+                            <div id="activeNodes" class="text-2xl font-bold text-yellow-400 font-mono">001</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- MODULE 4: THE PROTOCOL LIBRARY (Text Content) -->
+        <section class="max-w-4xl mx-auto space-y-6">
+            <h3 class="text-2xl font-bold text-white text-center mb-8">The Acala Genesis Protocol</h3>
+            
+            <div class="space-y-4">
+                <!-- Card 1: Kshaya -->
+                <div class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden group">
+                    <div class="p-4 cursor-pointer flex justify-between items-center hover:bg-slate-800 transition-colors" onclick="toggleDetails('kshayaDetails')">
+                        <h4 class="text-lg font-semibold text-red-400">1. Define the Problem: Kshaya (Entropy)</h4>
+                        <span class="text-slate-500 group-hover:text-white transition-colors">▼</span>
+                    </div>
+                    <div id="kshayaDetails" class="hidden p-4 bg-slate-950 text-slate-300 border-t border-slate-800 leading-relaxed text-sm">
+                        <p><strong>Kshaya</strong> is the structural term for "Wasting" or "Leakage." In the modern world, this manifests as "Psychic Vampirism"—the lateral extraction of vitality by unstable ego-constructs (Rakshasas/Narcissists). Because the vertical axis to the source is broken, people must feed on each other to survive. This is the "Hungry Earth" state.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Akshaya -->
+                <div class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden group">
+                    <div class="p-4 cursor-pointer flex justify-between items-center hover:bg-slate-800 transition-colors" onclick="toggleDetails('akshayaDetails')">
+                        <h4 class="text-lg font-semibold text-pink-400">2. The Solution: Akshaya (The Immovable)</h4>
+                        <span class="text-slate-500 group-hover:text-white transition-colors">▼</span>
+                    </div>
+                    <div id="akshayaDetails" class="hidden p-4 bg-slate-950 text-slate-300 border-t border-slate-800 leading-relaxed text-sm">
+                        <p><strong>Akshaya</strong> means "Imperishable." It is the state of being an <strong>Acala Node</strong>. By fixing your internal Meru Axis (aligning Will, Wisdom, and Action), you create a self-sustained Toroidal Field. You stop leaking. You stop needing external validation. You become a "Nuclear Reactor" of energy rather than a leaking battery.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: The Mythos -->
+                <div class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden group">
+                    <div class="p-4 cursor-pointer flex justify-between items-center hover:bg-slate-800 transition-colors" onclick="toggleDetails('mythosDetails')">
+                        <h4 class="text-lg font-semibold text-blue-400">3. The Mythos: Fudo Myoo vs. The Rakshasas</h4>
+                        <span class="text-slate-500 group-hover:text-white transition-colors">▼</span>
+                    </div>
+                    <div id="mythosDetails" class="hidden p-4 bg-slate-950 text-slate-300 border-t border-slate-800 leading-relaxed text-sm">
+                        <p>This is not just a story; it is a <strong>Software Patch</strong> for your consciousness. Acala (Fudo Myoo) represents the "White Drop" of Absolute Law descending into the "Basement" of the Unconscious. He does not run from the "Hag" (The Shadow); he binds her energy to his waist (The Naga Belt) and uses it to fuel his stance. He obliterates the illusion of separation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-800 py-8 text-center text-slate-500 text-xs">
+        <p>DAUSAL CODE // ACALA GENESIS // INDRAJAAL NETWORK</p>
+        <p class="mt-2">"Synchronize your Node. Stop the Leak. Become the Axis."</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. INITIALIZATION & STATE MANAGEMENT ---
+        const slider = document.getElementById('coherenceSlider');
+        let coherenceLevel = 10; // 0-100
+
+        // --- 2. CHART CONFIGURATIONS ---
+        
+        // Energy Chart (Doughnut)
+        const energyCtx = document.getElementById('energyChart').getContext('2d');
+        const energyChart = new Chart(energyCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Kshaya (Leak/Entropy)', 'Ojas (Retained Vitality)', 'Vajra (Transmuted Power)'],
+                datasets: [{
+                    data: [80, 20, 0],
+                    backgroundColor: ['#ef4444', '#3b82f6', '#ec4899'], // Red, Blue, Pink
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#94a3b8', font: { family: 'Inter' } } }
+                }
+            }
+        });
+
+        // Network Chart (Scatter)
+        const networkCtx = document.getElementById('networkChart').getContext('2d');
+        
+        // Generate random nodes
+        const generateNodes = (count, spread) => {
+            return Array.from({length: count}, () => ({
+                x: (Math.random() - 0.5) * spread,
+                y: (Math.random() - 0.5) * spread
+            }));
+        };
+
+        let nodes = generateNodes(50, 100);
+
+        const networkChart = new Chart(networkCtx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Isolated Nodes (Sleepwalkers)',
+                    data: nodes,
+                    backgroundColor: '#475569', // Slate 600
+                    pointRadius: 4
+                }, {
+                    label: 'Synchronized Nodes (Dausarī)',
+                    data: [{x: 0, y: 0}], // Starts with just YOU (center)
+                    backgroundColor: '#fbbf24', // Amber 400
+                    pointRadius: 8,
+                    pointHoverRadius: 10,
+                    showLine: false 
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { display: false, min: -60, max: 60 },
+                    y: { display: false, min: -60, max: 60 }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#94a3b8' } }
+                },
+                animation: {
+                    duration: 1000
+                }
+            }
+        });
+
+        // --- 3. DYNAMIC UPDATE LOGIC ---
+
+        function updateInterface(val) {
+            coherenceLevel = parseInt(val);
+            
+            // A. Update Text Labels
+            const stateLabel = document.getElementById('stateLabel');
+            const vajraStatus = document.getElementById('vajraStatus');
+            const karmicLoad = document.getElementById('karmicLoad');
+            const energyText = document.getElementById('energyText');
+            const axisText = document.getElementById('axisText');
+            const networkText = document.getElementById('networkText');
+            const activeNodes = document.getElementById('activeNodes');
+
+            // B. Update CSS Visuals (The Meru Axis)
+            const axisLine = document.getElementById('axisLine');
+            const topFloor = document.getElementById('topFloor');
+            const middleFloor = document.getElementById('middleFloor');
+            const heartCore = document.getElementById('heartCore');
+            const basement = document.getElementById('basement');
+
+            // --- STATE LOGIC ---
+            
+            if (coherenceLevel < 33) {
+                // STATE: KSHAYA (The Leak)
+                stateLabel.innerText = "Sleepwalking Jiva";
+                stateLabel.className = "text-lg font-bold text-red-500";
+                vajraStatus.innerText = "Ruptured";
+                vajraStatus.className = "text-lg font-bold text-slate-500";
+                karmicLoad.innerText = "Critical";
+                
+                // Axis Visuals
+                axisLine.style.background = "#334155"; // Dim
+                axisLine.style.width = "1px";
+                axisLine.style.boxShadow = "none";
+                
+                topFloor.style.borderColor = "#475569";
+                topFloor.querySelector('.text-sm').innerText = "Sterile Sky";
+                
+                middleFloor.style.borderColor = "#475569";
+                middleFloor.querySelector('.text-sm').innerText = "Broken Bridge";
+                heartCore.className = "w-4 h-4 bg-slate-900 border border-slate-500 rounded-full mx-auto mt-2";
+                heartCore.style.boxShadow = "none";
+
+                basement.style.borderColor = "#ef4444"; // Red alert
+                basement.querySelector('.text-sm').innerText = "Hungry Earth (Active)";
+
+                axisText.innerText = "The vertical connection is severed. Gravity pulls energy down into the leak.";
+                energyText.innerHTML = '<strong class="text-red-400">Kshaya Alert:</strong> Your "Red Drop" is draining. The Rakshasas are feeding on your lack of boundary.';
+                networkText.innerText = "Network fragmented. Individual nodes are isolated in their own feedback loops.";
+                activeNodes.innerText = "001";
+
+                // Update Charts
+                energyChart.data.datasets[0].data = [80, 20, 0]; // High Leak
+                
+                // Network: Scattered, dark
+                networkChart.data.datasets[0].backgroundColor = "#475569"; 
+                networkChart.data.datasets[1].data = [{x:0, y:0}]; // Just you
+
+            } else if (coherenceLevel < 66) {
+                // STATE: BIFURCATION (The Struggle)
+                stateLabel.innerText = "Awakening Node";
+                stateLabel.className = "text-lg font-bold text-yellow-400";
+                vajraStatus.innerText = "Stabilizing...";
+                vajraStatus.className = "text-lg font-bold text-yellow-600 animate-pulse";
+                karmicLoad.innerText = "Processing";
+
+                // Axis Visuals
+                axisLine.style.background = "#fbbf24"; // Gold
+                axisLine.style.width = "2px";
+                axisLine.style.boxShadow = "0 0 10px #fbbf24";
+
+                topFloor.style.borderColor = "#fbbf24";
+                topFloor.querySelector('.text-sm').innerText = "Logos Contact";
+
+                middleFloor.style.borderColor = "#fbbf24";
+                middleFloor.querySelector('.text-sm').innerText = "Fusion Initiated";
+                heartCore.className = "w-6 h-6 bg-yellow-400 rounded-full mx-auto mt-2";
+                heartCore.style.boxShadow = "0 0 15px #fbbf24";
+
+                basement.style.borderColor = "#fbbf24";
+                basement.querySelector('.text-sm').innerText = "Nagas Binding...";
+
+                axisText.innerText = "The Axis is forming. Friction generates heat (Tummo). The Great Bifurcation begins.";
+                energyText.innerHTML = '<strong class="text-yellow-400">Inversion Active:</strong> You are stopping the leak. Energy is redirecting from the basement to the heart.';
+                networkText.innerText = "Signal detected. Nearby nodes are sensing the vibration and orienting toward the center.";
+                activeNodes.innerText = "043"; // Like your view count
+
+                // Update Charts
+                energyChart.data.datasets[0].data = [40, 40, 20]; // Balanced struggle
+                
+                // Network: Nodes turning yellow
+                networkChart.data.datasets[0].backgroundColor = "#94a3b8"; 
+                // Add some synchronized nodes
+                networkChart.data.datasets[1].data = [{x:0,y:0}, {x:10,y:10}, {x:-15,y:5}, {x:5,y:-20}];
+
+            } else {
+                // STATE: ACALA / AKSHAYA (The Immovable)
+                stateLabel.innerText = "ACALA NUCLEUS";
+                stateLabel.className = "text-lg font-bold text-pink-500 neon-text-pink";
+                vajraStatus.innerText = "LOCKED";
+                vajraStatus.className = "text-lg font-bold text-blue-400 neon-text-blue";
+                karmicLoad.innerText = "Transmuted";
+
+                // Axis Visuals
+                axisLine.style.background = "#ec4899"; // Neon Pink
+                axisLine.style.width = "4px";
+                axisLine.style.boxShadow = "0 0 20px #ec4899, 0 0 40px #3b82f6";
+
+                topFloor.style.borderColor = "#3b82f6";
+                topFloor.querySelector('.text-sm').innerText = "Clear Light";
+
+                middleFloor.style.borderColor = "#ec4899";
+                middleFloor.querySelector('.text-sm').innerText = "NULL POINT SINGULARITY";
+                heartCore.className = "w-8 h-8 bg-white border-2 border-pink-500 rounded-full mx-auto mt-2 animate-pulse";
+                heartCore.style.boxShadow = "0 0 30px #ec4899";
+
+                basement.style.borderColor = "#3b82f6";
+                basement.querySelector('.text-sm').innerText = "Fuel Source (Bound)";
+
+                axisText.innerText = "The Vertical has become Horizontal. You are the broadcast of the Logos.";
+                energyText.innerHTML = '<strong class="text-pink-500">System Akshaya:</strong> Leakage is zero. The Red and White drops have fused into Bodhicitta. You are generating power.';
+                networkText.innerText = "The Dausarī Field is active. The Indrajaal is restructuring around your frequency.";
+                activeNodes.innerText = "108+";
+
+                // Update Charts
+                energyChart.data.datasets[0].data = [0, 20, 80]; // Pure Vajra
+                
+                // Network: All nodes lighting up
+                networkChart.data.datasets[0].backgroundColor = "transparent"; // Hide dark nodes
+                // Generate a grid of light
+                let newNodes = [{x:0, y:0}];
+                for(let i=0; i<20; i++) {
+                    newNodes.push({
+                        x: (Math.random() - 0.5) * 80,
+                        y: (Math.random() - 0.5) * 80
+                    });
+                }
+                networkChart.data.datasets[1].data = newNodes;
+                networkChart.data.datasets[1].backgroundColor = "#ec4899"; // Pink Lights
+            }
+
+            energyChart.update();
+            networkChart.update();
+        }
+
+        // --- 4. EVENT LISTENERS ---
+        slider.addEventListener('input', (e) => updateInterface(e.target.value));
+
+        // Accordion Logic
+        function toggleDetails(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        // Initialize
+        updateInterface(10);
+
+    </script>
+</body>
+</html>
